@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d111a" />
+  <meta name="theme-color" content="#140c24" />
   <title>Neon Drift</title>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -11,124 +11,163 @@
   <div id="game-shell">
     <canvas id="gameCanvas"></canvas>
 
-    <!-- Unity Tarzı Neon Açılış (Splash) Ekranı -->
+    <!-- Açılış (Splash) Ekranı -->
     <div id="splash-screen">
       <div class="splash-content">
         <div class="splash-logo">NEON<span>DRIFT</span></div>
         <div class="splash-bar"><div class="splash-fill"></div></div>
-        <div class="splash-sub">v1.0</div>
+        <div class="splash-sub">v2.3</div>
       </div>
     </div>
 
-    <!-- Üst Bilgi Paneli (HUD) -->
+    <!-- 3-2-1 Geri Sayım Katmanı -->
+    <div id="countdown-overlay" class="countdown-overlay hidden">
+      <div id="countdown-num" class="countdown-num">3</div>
+    </div>
+
+    <!-- Reklam İzleme Simülasyonu -->
+    <div id="ad-overlay" class="overlay hidden">
+      <div class="card ad-card">
+        <div class="tag-line">REKLAM</div>
+        <h2 class="over-title">Sponsorlu İçerik</h2>
+        <p class="subtitle">Ödüllü reklam oynatılıyor... Bitince 3 saniyelik geri sayımla devam edeceksin.</p>
+        <div class="ad-progress-track">
+          <div id="adProgressFill" class="ad-progress-fill"></div>
+        </div>
+        <div class="ad-timer">Kalan süre: <strong id="adTimeLeft">5</strong> sn</div>
+      </div>
+    </div>
+
+    <!-- Üst Bilgi Paneli (HUD) - Para birimleri çıkarıldı -->
     <div id="hud" class="hidden">
       <div class="hud-top">
         <div class="stat-box">
           <span class="label">SKOR</span>
           <span id="scoreVal" class="value">0</span>
         </div>
-        <div class="stat-box center-box">
-          <span id="comboVal" class="combo-badge hidden">x2</span>
-        </div>
+
         <div class="hud-right-group">
           <div class="stat-box right">
             <span class="label">REKOR</span>
             <span id="bestVal" class="value">0</span>
           </div>
-          <button id="pauseBtn" class="icon-btn pause-btn" title="Duraklat">⏸</button>
+          <button id="pauseBtn" class="icon-btn" title="Duraklat">⏸</button>
         </div>
       </div>
 
-      <!-- Şok Dalgası / Drift Enerji Çubuğu -->
-      <div class="energy-wrap">
-        <div class="energy-track">
-          <div id="energyFill" class="energy-fill"></div>
+      <div class="hud-sub-row">
+        <div class="badges-row">
+          <span id="comboVal" class="combo-badge hidden">x2</span>
+          <span id="boostBadge" class="boost-badge hidden">BOOST!</span>
         </div>
-        <span id="energyLabel" class="energy-label">DRİFT ENERJİSİ</span>
+        <div class="energy-wrap">
+          <div class="energy-track">
+            <div id="energyFill" class="energy-fill"></div>
+          </div>
+          <span id="energyLabel" class="energy-label">DRİFT ENERJİSİ</span>
+        </div>
       </div>
     </div>
 
     <!-- Dokunmatik Sağ/Sol Kontrol Katmanı -->
     <div id="touch-layer" class="hidden">
-      <div id="touch-left" class="touch-zone">
-        <span class="zone-hint">◀</span>
-      </div>
-      <div id="touch-right" class="touch-zone">
-        <span class="zone-hint">▶</span>
-      </div>
+      <div id="touch-left" class="touch-zone"><span class="zone-hint">◀</span></div>
+      <div id="touch-right" class="touch-zone"><span class="zone-hint">▶</span></div>
     </div>
 
     <!-- Başlangıç Menüsü -->
-    <div id="menu-screen" class="overlay">
-      <!-- Sol Üst Öğretici (?) Butonu -->
-      <button id="menuHelpBtn" class="icon-btn help-fab" title="Nasıl Oynanır?">?</button>
+    <div id="menu-screen" class="overlay menu-layout">
+      <!-- EN ÜST BAR: [?]  [G] [Y] [P]  [🔊] -->
+      <div class="menu-top-bar">
+        <button id="menuHelpBtn" class="icon-btn" title="Nasıl Oynanır?">?</button>
 
-      <!-- Sağ Üst Dairemsi Ses Ayar Butonu -->
-      <div class="sound-fab-wrap">
-        <button id="menuSoundBtn" class="icon-btn sound-fab" title="Ses Ayarı">🔊</button>
-        <div id="soundPopover" class="sound-popover hidden">
-          <span class="vol-title">SES: <strong id="menuVolText">80%</strong></span>
-          <input type="range" id="menuVolSlider" class="vol-slider" min="0" max="100" value="80" />
+        <div class="top-currencies">
+          <div class="cur-pill green big-pill">
+            <span class="dot"></span>
+            <span id="menuGreenOrbs">0</span>
+          </div>
+          <div class="cur-pill yellow big-pill">
+            <span class="dot"></span>
+            <span id="menuYellowOrbs">0</span>
+          </div>
+          <div class="cur-pill pink big-pill">
+            <span class="dot"></span>
+            <span id="menuPinkOrbs">3</span>
+          </div>
+        </div>
+
+        <div class="sound-fab-wrap">
+          <button id="menuSoundBtn" class="icon-btn" title="Ses Ayarı">🔊</button>
+          <div id="soundPopover" class="sound-popover hidden">
+            <span class="vol-title">SES <strong id="menuVolText">80%</strong></span>
+            <input type="range" id="menuVolSlider" class="vol-slider" min="0" max="100" value="80" />
+          </div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="badge">ARCADE EDITION</div>
+      <!-- ÜST ORTA: BAŞLIK & SEÇİLİ ARAÇ/HARİTA -->
+      <div class="menu-hero">
+        <div class="tag-line">ARCADE EDITION</div>
         <h1 class="title">NEON<span>DRIFT</span></h1>
-        <p class="subtitle">Sağa ve sola kayarak engelleri sıyır, enerjini doldur ve şok dalgasıyla yolu temizle.</p>
 
-        <div class="current-car-preview">
-          <span class="preview-label">SEÇİLİ ARAÇ:</span>
-          <span id="activeCarName" class="preview-name">NEON PULSE</span>
+        <div class="active-loadout compact-loadout">
+          <div class="loadout-box">
+            <span class="l-label">SEÇİLİ ARAÇ</span>
+            <strong id="activeCarName">PULSE-35</strong>
+          </div>
+          <div class="loadout-box">
+            <span class="l-label">SEÇİLİ HARİTA</span>
+            <strong id="activeMapName">GECE OTOBANI</strong>
+          </div>
         </div>
+      </div>
 
-        <div class="controls-preview">
-          <div class="ctrl-pill">◀ Sol Bas: Sola Drift</div>
-          <div class="ctrl-pill">Sağ Bas: Sağa Drift ▶</div>
-        </div>
-
-        <button id="startBtn" class="primary-btn">OYUNA BAŞLA</button>
-        <button id="garageBtn" class="secondary-btn">GARAJ (ARABA SEÇ)</button>
+      <!-- ORTA: OYUNA BAŞLA & EN İYİ SKOR -->
+      <div class="menu-center-action">
+        <button id="startBtn" class="primary-btn start-hero-btn">OYUNA BAŞLA</button>
         <div class="mini-best">En İyi Skor: <strong id="menuBest">0</strong></div>
+      </div>
+
+      <!-- EN ALT: SOLDA GARAJ, SAĞDA HARİTALAR -->
+      <div class="menu-bottom-bar">
+        <button id="garageBtn" class="secondary-btn corner-btn">GARAJ (12)</button>
+        <button id="mapsBtn" class="secondary-btn yellow-outline corner-btn">HARİTALAR (5)</button>
       </div>
     </div>
 
     <!-- Öğretici (Nasıl Oynanır) Ekranı -->
     <div id="tutorial-screen" class="overlay hidden">
       <div class="card tutorial-card">
-        <div class="badge">REHBER</div>
+        <div class="tag-line">REHBER</div>
         <h2 class="over-title">Nasıl Oynanır?</h2>
 
         <div class="tut-list">
           <div class="tut-item">
-            <div class="tut-icon cyan">◀ ▶</div>
+            <div class="tut-icon yellow">◀▶</div>
             <div class="tut-text">
               <strong>Kontrol & Drift</strong>
-              <span>Ekranın soluna/sağına basılı tutarak kay (PC: A/D veya Ok tuşları).</span>
+              <span>Sol/sağ ekrana basılı tut veya A/D - Ok tuşlarıyla kay.</span>
             </div>
           </div>
-
           <div class="tut-item">
-            <div class="tut-icon amber">⚡</div>
+            <div class="tut-icon boost">▲▲</div>
             <div class="tut-text">
-              <strong>Sıyırma & Kombo (x8)</strong>
-              <span>Kırmızı engellerin hemen yanından sıyrılarak geç. Her sıyırma puan çarpanını büyütür!</span>
+              <strong>Hız Şeridi (Boost)</strong>
+              <span>Engellerin arasındaki oklu şeritlerden geçerek 2-4 saniye hızlan!</span>
             </div>
           </div>
-
           <div class="tut-item">
-            <div class="tut-icon green">●</div>
+            <div class="tut-icon green">G</div>
             <div class="tut-text">
-              <strong>Enerji Küreleri</strong>
-              <span>Yeşil küreleri topla; hem ekstra puan al hem de Şok Dalgası barını hızlı doldur.</span>
+              <strong>Yeşil Orb (Araba)</strong>
+              <span>Yoldaki yeşil orbları topla; enerji dolar ve yeni araba alırsın.</span>
             </div>
           </div>
-
           <div class="tut-item">
-            <div class="tut-icon purple">◎</div>
+            <div class="tut-icon pink">P</div>
             <div class="tut-text">
-              <strong>Şok Dalgası (%100)</strong>
-              <span>Enerji dolunca otomatik patlar, önündeki tüm engelleri temizler ve büyük bonus verir.</span>
+              <strong>Pembe Orb & Reklam</strong>
+              <span>Her yerde geçer! Öldüğünde Pembe Orb veya reklam ile kaldığın yerden devam et.</span>
             </div>
           </div>
         </div>
@@ -137,10 +176,31 @@
       </div>
     </div>
 
+    <!-- Öldüğünde Devam Et (Revive) Ekranı -->
+    <div id="revive-screen" class="overlay hidden">
+      <div class="card">
+        <div class="tag-line pink">İKİNCİ ŞANS</div>
+        <h2 class="over-title">Devam Et?</h2>
+        <p class="subtitle">Kaldığın yerden devam etmek için Pembe Orb kullan veya kısa reklam izle.</p>
+
+        <div class="wallet-bar one">
+          <div class="wallet-item pink">
+            <span class="dot"></span>
+            <span class="w-label">MEVCUT PEMBE ORB</span>
+            <strong id="revivePinkCount">3</strong>
+          </div>
+        </div>
+
+        <button id="revivePinkBtn" class="primary-btn pink-btn">1 PEMBE ORB İLE DEVAM ET</button>
+        <button id="reviveAdBtn" class="secondary-btn yellow-outline full-mb">🎬 REKLAM İZLE &amp; DEVAM ET</button>
+        <button id="skipReviveBtn" class="ghost-btn">HAYIR, OYUNU BİTİR</button>
+      </div>
+    </div>
+
     <!-- Duraklatma (Pause) Menüsü -->
     <div id="pause-screen" class="overlay hidden">
       <div class="card">
-        <div class="badge">DURAKLATILDI</div>
+        <div class="tag-line">DURAKLATILDI</div>
         <h2 class="over-title">Mola</h2>
 
         <div class="vol-box">
@@ -151,56 +211,57 @@
           <input type="range" id="pauseVolSlider" class="vol-slider" min="0" max="100" value="80" />
         </div>
 
-        <button id="resumeBtn" class="primary-btn">DEVAM ET</button>
-        <button id="pauseGarageBtn" class="secondary-btn">ARABA STİLİ (GARAJ)</button>
+        <button id="resumeBtn" class="primary-btn">DEVAM ET (3-2-1)</button>
+        <div class="btn-row">
+          <button id="pauseGarageBtn" class="secondary-btn">GARAJ</button>
+          <button id="pauseMapsBtn" class="secondary-btn yellow-outline">HARİTALAR</button>
+        </div>
         <button id="pauseMenuBtn" class="ghost-btn">ANA MENÜYE DÖN</button>
       </div>
     </div>
 
-    <!-- Garaj / Araba Seçim Ekranı -->
+    <!-- Garaj / 12 Araba Ekranı -->
     <div id="garage-screen" class="overlay hidden">
-      <div class="card garage-card">
-        <h2 class="section-title">GARAJ</h2>
-        <p class="subtitle">Yarışacağın neon aracını seç:</p>
-
-        <div class="car-list">
-          <div class="car-item active" data-car="0">
-            <div class="car-avatar cyan"></div>
-            <div class="car-info">
-              <span class="car-title">NEON PULSE</span>
-              <span class="car-stat">Hız: 70 | Drift: 65 | Stabil</span>
-            </div>
-            <div class="select-badge">SEÇİLDİ</div>
-          </div>
-
-          <div class="car-item" data-car="1">
-            <div class="car-avatar purple"></div>
-            <div class="car-info">
-              <span class="car-title">VIPER DRIFT</span>
-              <span class="car-stat">Hız: 85 | Drift: 85 | Agresif</span>
-            </div>
-            <div class="select-badge">SEÇ</div>
-          </div>
-
-          <div class="car-item" data-car="2">
-            <div class="car-avatar green"></div>
-            <div class="car-info">
-              <span class="car-title">APEX CYBER</span>
-              <span class="car-stat">Hız: 75 | Drift: 75 | Enerji Kalkanı</span>
-            </div>
-            <div class="select-badge">SEÇ</div>
+      <div class="card shop-card">
+        <div class="shop-head">
+          <h2 class="section-title">GARAJ</h2>
+          <div class="head-curs">
+            <div class="cur-pill green"><span class="dot"></span><span id="garageGreenOrbs">0</span></div>
+            <div class="cur-pill pink"><span class="dot"></span><span id="garagePinkOrbs">3</span></div>
           </div>
         </div>
+        <p class="subtitle left">Yeşil veya Pembe orb ile yeni kasa modelleri aç (Hız: 35 → 100).</p>
+
+        <div id="carList" class="shop-list"></div>
 
         <button id="closeGarageBtn" class="primary-btn">GERİ DÖN</button>
+      </div>
+    </div>
+
+    <!-- Haritalar / 5 Harita Ekranı -->
+    <div id="maps-screen" class="overlay hidden">
+      <div class="card shop-card">
+        <div class="shop-head">
+          <h2 class="section-title">HARİTALAR</h2>
+          <div class="head-curs">
+            <div class="cur-pill yellow"><span class="dot"></span><span id="mapsYellowOrbs">0</span></div>
+            <div class="cur-pill pink"><span class="dot"></span><span id="mapsPinkOrbs">3</span></div>
+          </div>
+        </div>
+        <p class="subtitle left">Sarı veya Pembe orb ile yeni harita temaları aç.</p>
+
+        <div id="mapList" class="shop-list"></div>
+
+        <button id="closeMapsBtn" class="primary-btn">GERİ DÖN</button>
       </div>
     </div>
 
     <!-- Oyun Sonu Ekranı -->
     <div id="gameover-screen" class="overlay hidden">
       <div class="card">
-        <div class="badge danger">ÇARPIŞMA</div>
+        <div class="tag-line danger">ÇARPIŞMA</div>
         <h2 class="over-title">Oyun Bitti</h2>
+
         <div class="final-stats">
           <div class="f-box">
             <span class="label">SKOR</span>
@@ -216,6 +277,12 @@
           </div>
         </div>
 
+        <div class="reward-row three">
+          <div class="reward-box green">+<strong id="runGreenEarned">0</strong> G</div>
+          <div class="reward-box yellow">+<strong id="runYellowEarned">0</strong> Y</div>
+          <div class="reward-box pink">+<strong id="runPinkEarned">0</strong> P</div>
+        </div>
+
         <div class="vol-box">
           <div class="vol-row">
             <span>Ses Seviyesi</span>
@@ -225,12 +292,14 @@
         </div>
 
         <button id="restartBtn" class="primary-btn">TEKRAR OYNA</button>
-        <button id="overGarageBtn" class="secondary-btn">ARABA STİLİ (GARAJ)</button>
+        <div class="btn-row">
+          <button id="overGarageBtn" class="secondary-btn">GARAJ</button>
+          <button id="overMapsBtn" class="secondary-btn yellow-outline">HARİTALAR</button>
+        </div>
         <button id="overMenuBtn" class="ghost-btn">ANA MENÜYE DÖN</button>
       </div>
     </div>
 
-    <!-- Şok Dalgası Bildirimi -->
     <div id="toast" class="toast hidden">ŞOK DALGASI!</div>
   </div>
 
